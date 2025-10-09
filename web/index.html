@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartATM Web</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>SmartATM</h1>
+    <div id="loginPanel" class="card">
+        <h2>Login</h2>
+        <label>Account Number</label>
+        <input id="accountNumber" placeholder="1001">
+        <label>PIN</label>
+        <input id="pin" placeholder="1234" type="password">
+        <button id="loginBtn">Login</button>
+        <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <div id="appPanel" class="card hidden">
+        <div class="row between">
+            <div>
+                <strong>Account:</strong> <span id="who"></span>
+            </div>
+            <button id="logoutBtn" class="secondary">Logout</button>
+        </div>
+        <div class="balance">
+            Balance: <span id="balance">-</span>
+            <button id="refreshBtn" class="small">Refresh</button>
+        </div>
+        <div class="grid">
+            <div class="panel">
+                <h3>Deposit</h3>
+                <input id="depAmount" type="number" min="1" placeholder="Amount">
+                <button id="depBtn">Deposit</button>
+            </div>
+            <div class="panel">
+                <h3>Withdraw</h3>
+                <input id="wdAmount" type="number" min="1" placeholder="Amount">
+                <button id="wdBtn">Withdraw</button>
+            </div>
+            <div class="panel">
+                <h3>Transfer</h3>
+                <input id="toAccount" placeholder="To Account">
+                <input id="tfAmount" type="number" min="1" placeholder="Amount">
+                <button id="tfBtn">Transfer</button>
+            </div>
+            <div class="panel">
+                <h3>Change PIN</h3>
+                <input id="oldPin" type="password" placeholder="Old PIN">
+                <input id="newPin" type="password" placeholder="New PIN (4+)">
+                <button id="pinBtn">Change PIN</button>
+            </div>
+        </div>
+        <div id="opMsg" class="msg"></div>
+    </div>
+</div>
+
+<script src="/main.js"></script>
+</body>
+</html>
+
+
