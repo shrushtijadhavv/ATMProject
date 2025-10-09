@@ -1,12 +1,35 @@
 const qs = (s) => document.querySelector(s);
 const state = { account: null };
 
+function getApiBase(){
+  // Prefer explicit global, then localStorage override, else same-origin
+  if (typeof window !== 'undefined' && window.ATM_API) return window.ATM_API.replace(/\/$/, '');
+  const stored = localStorage.getItem('apiBase');
+  if (stored && stored !== 'same-origin') return stored.replace(/\/$/, '');
+  return '';
+}
+
+function setApiBase(base){
+  if (!base || base === 'same-origin') localStorage.removeItem('apiBase'); else localStorage.setItem('apiBase', base);
+  qs('#apiBaseValue') && (qs('#apiBaseValue').textContent = apiBase() || 'same-origin');
+}
+
+const apiBase = (()=>{
+  let cache = null;
+  return function(){ if (cache === null) cache = getApiBase(); return cache; };
+})();
+
+function apiUrl(path){
+  const base = apiBase();
+  return base ? `${base}${path}` : path;
+}
+
 function form(data){
   return Object.entries(data).map(([k,v])=> `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
 }
 
 async function post(url, data){
-  const res = await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:form(data)});
+  const res = await fetch(apiUrl(url),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:form(data)});
   const txt = await res.text();
   let json; try{ json = JSON.parse(txt);}catch{ json = {raw:txt}; }
   if(!res.ok) throw json;
@@ -14,7 +37,7 @@ async function post(url, data){
 }
 
 async function get(url){
-  const res = await fetch(url);
+  const res = await fetch(apiUrl(url));
   const txt = await res.text();
   let json; try{ json = JSON.parse(txt);}catch{ json = {raw:txt}; }
   if(!res.ok) throw json;
@@ -46,6 +69,19 @@ async function refreshBalance(){
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  // Show current API base in UI if present
+  const baseEl = qs('#apiBaseValue');
+  if (baseEl) baseEl.textContent = apiBase() || 'same-origin';
+  const saveBaseBtn = qs('#saveApiBase');
+  if (saveBaseBtn) {
+    saveBaseBtn.addEventListener('click', () => {
+      const v = qs('#apiBaseInput').value.trim();
+      setApiBase(v);
+      // reset cache
+      localStorage.getItem('apiBase');
+      qs('#opMsg').textContent = 'API base saved';
+    });
+  }
   qs('#loginBtn').addEventListener('click', async () => {
     const accountNumber = qs('#accountNumber').value.trim();
     const pin = qs('#pin').value.trim();

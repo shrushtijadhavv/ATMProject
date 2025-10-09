@@ -1,0 +1,10 @@
+{
+  "routes": [
+    { "src": "^/$", "dest": "/web/index.html" },
+    { "src": "^/(.*\\.css)$", "dest": "/web/$1" },
+    { "src": "^/(.*\\.js)$", "dest": "/web/$1" },
+    { "src": "^/(.*)$", "dest": "/web/$1" }
+  ]
+}
+
+

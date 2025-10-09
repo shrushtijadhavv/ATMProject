@@ -33,3 +33,10 @@ Notes
 - Data persists in `accounts.txt`.
 - This sample keeps auth simple (no sessions). For production, add sessions/tokens and HTTPS.
 
+Vercel static hosting
+
+- The `vercel.json` file routes `/` and static assets to the `web/` folder so the UI loads on Vercel.
+- Because Vercel doesn’t run the Java server, host the Java API somewhere else (local, Render, Railway, etc.).
+- In the UI, configure the API base: top card shows “API Base”; paste your API URL (e.g. `https://your-api.example.com`) and click Save.
+- If API is on another domain, the Java server now sets CORS headers so the UI can call it.
+
